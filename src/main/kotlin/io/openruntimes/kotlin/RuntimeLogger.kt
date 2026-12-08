@@ -65,8 +65,15 @@ class RuntimeLogger(
                 }
             }
 
-            this.streamLogs = FileWriter("/mnt/logs/" + this.id + "_logs.log", true)
-            this.streamErrors = FileWriter("/mnt/logs/" + this.id + "_errors.log", true)
+            var logsDirectory = System.getenv("OPEN_RUNTIMES_LOGS_DIRECTORY")
+            if (logsDirectory == null) {
+                logsDirectory = "/mnt/logs"
+            }
+
+            if (logsDirectory.isNotEmpty()) {
+                this.streamLogs = FileWriter(logsDirectory + "/" + this.id + "_logs.log", true)
+                this.streamErrors = FileWriter(logsDirectory + "/" + this.id + "_errors.log", true)
+            }
         }
     }
 
