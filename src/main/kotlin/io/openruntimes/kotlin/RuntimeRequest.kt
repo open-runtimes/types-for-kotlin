@@ -2,6 +2,7 @@ package io.openruntimes.kotlin
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import io.javalin.http.Context
 
 data class RuntimeRequest(
     val method: String,
@@ -14,6 +15,8 @@ data class RuntimeRequest(
     val headers: MutableMap<String, String>,
     val bodyBinary: ByteArray,
     val url: String,
+    // The underlying Javalin Context, see context.req.raw
+    val raw: Context,
 ) {
     companion object {
         private val gson: Gson = GsonBuilder().serializeNulls().create()

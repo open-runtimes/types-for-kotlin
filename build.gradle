@@ -29,6 +29,8 @@ repositories {
 
 dependencies {
     api 'com.google.code.gson:gson:2.15.0'
+    api 'io.javalin:javalin:4.6.8'
+    api 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.0'
 }
 
 compileKotlin {
